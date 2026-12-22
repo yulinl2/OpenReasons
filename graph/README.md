@@ -68,6 +68,46 @@ well-formed.
 PYTHONPATH=graph/src:retrieval/src:analogy/src:grounding/src decomposer/.venv/bin/python -m graphstore.schema
 ```
 
+### Can structural validation detect reversed arguments?
+
+The [schema validator, inspected 2026-12-22](https://github.com/yulinl2/OpenReasons/blob/8d4fd948d50ad057f71d74118f349153388c83ce/graph/src/graphstore/schema.py#L41-L43) checks “Structural + referential validation”. The [path query, inspected 2026-12-22](https://github.com/yulinl2/OpenReasons/blob/8d4fd948d50ad057f71d74118f349153388c83ce/graph/src/graphstore/dsl.py#L7-L9) uses “undirected BFS”. An ordered claim can change while both checks keep passing.
+
+Run this read-only example from `graph/` with `PYTHONPATH=src python3`. It uses the [stored nodes](https://github.com/yulinl2/OpenReasons/blob/8d4fd948d50ad057f71d74118f349153388c83ce/graph/results/pipeline_nodes.jsonl) and [edges](https://github.com/yulinl2/OpenReasons/blob/8d4fd948d50ad057f71d74118f349153388c83ce/graph/results/pipeline_edges.jsonl) as inspected on 2026-12-22. The modified graph exists only in memory.
+
+```python
+from pathlib import Path
+from dataclasses import replace
+from graphstore.model import Graph
+from graphstore.query import expr_string
+from graphstore.schema import validate
+from graphstore.dsl import shortest_path
+
+original = Graph.load(Path("results/pipeline_nodes.jsonl"), Path("results/pipeline_edges.jsonl"))
+fact = "arxiv-2006.06138-main::fact::6::CAUSE"
+args = sorted((edge for edge in original.out_edges(fact)
+               if edge.relation.startswith("arg:")), key=lambda e: e.relation)
+left, right = args
+assert left.dst != right.dst
+swap = {left.key(): right.dst, right.key(): left.dst}
+reverse = Graph()
+for node in original.nodes.values():
+    reverse.add_node(node)
+for edge in original.edges:
+    reverse.add_edge(replace(edge, dst=swap[edge.key()]) if edge.key() in swap else edge)
+
+for graph in (original, reverse):
+    assert validate(graph)["ok"]
+    assert len(shortest_path(graph, left.dst, right.dst)) == 2
+    print(expr_string(graph, fact))
+assert expr_string(original, fact) != expr_string(reverse, fact)
+```
+
+The first expression puts `WEIGHTED_EXCHANGEABLE` before `COVERAGE`. The second reverses them. Both graphs validate and each has a two-edge connection. This is expected for these checks. The example says nothing about which reading the paper licenses.
+
+A separate test could give a reader the source passage with the two candidates in random order, allowing “neither” or “unclear”. Does the reader recover argument roles, quantifiers and scope, including on a paraphrase that preserves all three? Keep source support separate from the [prediction ledger, inspected 2026-12-22](https://github.com/yulinl2/OpenReasons/blob/8d4fd948d50ad057f71d74118f349153388c83ce/graph/src/graphstore/prediction_ledger.py#L112-L120) count “backed_by_experiment”. A recorded experiment can also disagree with the prediction.
+
+See the [2026-10-16 discussion of semantic recall and typed encoding, #68](https://github.com/yulinl2/OpenReasons/issues/68) and the [independent verification menu](../decomposer/docs/principles.md).
+
 ## Run
 
 ```bash
