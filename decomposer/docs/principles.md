@@ -142,6 +142,8 @@ noise.
 
 ---
 
+**Which check sees the change in meaning?** In the [2026-12-22 ordered-argument example](../../graph/README.md#can-structural-validation-detect-reversed-arguments), reversing the roles in one “CAUSE” fact preserves schema validity and undirected reachability. Pair that edit with a meaning-preserving paraphrase. A source-based check should distinguish the two changes and allow an unresolved verdict when the passage does not license either reading.
+
 ## 3. The independent-verification menu (engineering "检验" so it is real)
 
 A build and its verifier are *independent* when they rest on different mechanisms.
