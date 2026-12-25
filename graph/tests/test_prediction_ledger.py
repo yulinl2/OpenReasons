@@ -53,13 +53,20 @@ def test_c6_is_retained_as_candidate_not_exact_confirmation():
 
 
 def test_confirmation_is_a_real_structural_check_not_a_metadata_claim():
-    # verify the verifier: a paper WITHOUT the predicted mechanism must not be "confirmed"
-    # (nesterov has no NO_REGRET play, so C6's projection cannot be confirmed by it)
+    # verify the verifier: a paper WITHOUT the predicted mechanism must not be "confirmed".
+    # source_target is the paper itself and the projection has no skolem, so the gate gets
+    # past its early returns and has to compare the paper's facts.
+    missing = "CAUSE(BOUNDED_GRADIENTS(the_losses, the_weights), NO_REGRET(cal_test, the_weights))"
     assert not _confirms_structurally(
-        REPO, "nesterov_acceleration",
-        "CAUSE(BOUNDED_GRADIENTS(skolem:the_losses, the_weights), NO_REGRET(cal_test, the_weights))")
+        REPO, "nesterov_acceleration", missing, source_target="nesterov_acceleration")
+    # positive control through the same path: a fact the ACI paper does state is accepted
+    stated = "NO_REGRET(the_play, the_rounds)"
+    assert _confirms_structurally(
+        REPO, "adaptive_conformal_inference", stated,
+        source_target="adaptive_conformal_inference")
     # and a nonexistent paper is not confirmed
-    assert not _confirms_structurally(REPO, "no_such_paper", "NO_REGRET(x, y)")
+    assert not _confirms_structurally(
+        REPO, "no_such_paper", "NO_REGRET(x, y)", source_target="no_such_paper")
 
 
 def test_plausible_but_unconfirmed_predictions_stay_open():
