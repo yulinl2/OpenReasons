@@ -204,6 +204,8 @@ The system is not only a novelty/analogy detector but an idea-generation-and-val
 
 C6 remains a historical plausible judgment. The linked Gibbs–Candès ACI paper supports a related online-conformal mechanism, but it changes the original target and argument bindings. Candidate evidence is retained; no exact mathematical confirmation follows from the shared relation labels.
 
+For C6, "0 exact confirmations" holds by construction, not as an empirical finding: its projection contains a skolem (`skolem:the_losses`), which the exact gate never accepts, and the candidate paper has a different name from the original target, which needs an equivalence verifier that no caller supplies.
+
 ## Reproducibility
 
 ```
