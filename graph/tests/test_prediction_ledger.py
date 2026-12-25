@@ -1,12 +1,6 @@
-"""The prediction ledger (Epic AJ): the discover -> predict -> confirm arc, gated.
+"""Exact structural confirmation regressions; historical verdicts stay unchanged."""
 
-Cross-references the prediction side (conjectures, research directions, experiment modules)
-against the confirmation side (real ingested papers) and checks the arc closes: the judge
-discriminates, every uncertain conjecture is refined + experimentally tested, and the flagship
-C6 prediction is structurally confirmed by the real ACI paper. The confirmation check is
-unit-tested to FAIL on a paper that lacks the predicted mechanism (verify the verifier).
-"""
-
+import json
 import pathlib
 import sys
 
@@ -43,14 +37,19 @@ def test_every_uncertain_conjecture_is_refined_and_experimented():
         == len(uncertain)
 
 
-def test_flagship_prediction_c6_is_structurally_confirmed_by_the_real_paper():
+def test_c6_is_retained_as_candidate_not_exact_confirmation():
     c6 = BY_ID["C6"]
     assert c6["verdict"] == "plausible"
-    assert c6["confirmed_by"] is not None
-    assert c6["confirmed_by"]["paper"] == "adaptive_conformal_inference"
-    assert c6["confirmed_by"]["structurally_verified"] is True
-    # the confirmation was discovered from the paper's own provenance, generically
+    assert c6["confirmed_by"] is None
+    assert c6["confirmation_candidates"] == [
+        {"paper": "adaptive_conformal_inference", "structurally_verified": False}]
+    assert LED["summary"]["confirmed_by_real_paper"] == 0
+    assert LED["summary"]["with_confirmation_candidates"] == 1
     assert _real_papers_by_prediction(REPO).get("C6") == "adaptive_conformal_inference"
+    assert not _confirms_structurally(
+        REPO, "adaptive_conformal_inference",
+        "CAUSE(BOUNDED_GRADIENTS(skolem:the_losses, the_weights), NO_REGRET(cal_test, the_weights))",
+        source_target="arxiv-2006.06138-main")
 
 
 def test_confirmation_is_a_real_structural_check_not_a_metadata_claim():
@@ -67,3 +66,63 @@ def test_plausible_but_unconfirmed_predictions_stay_open():
     # C1 (conformal has a fixed point) is plausible but not tied to an ingested paper -> open
     c1 = BY_ID["C1"]
     assert c1["verdict"] == "plausible" and c1["confirmed_by"] is None
+
+
+def _paper(tmp_path, name, facts, groundings=None):
+    folder = tmp_path / "grounding" / "dgroups"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / (name + ".json")).write_text(json.dumps({
+        "_provenance": {"predicted_by": "C1"},
+        "target": {"name": name, "facts": facts,
+                   "groundings": groundings if groundings is not None else
+                   {"a": "first entity", "b": "second entity", "c": "third entity"}},
+    }))
+
+
+def test_exact_scoped_nested_relation_requires_ordered_arguments(tmp_path):
+    exact = ["CAUSE", ["BOUNDED_GRADIENTS", "a", "b"], ["NO_REGRET", "c", "b"]]
+    claim = "CAUSE(BOUNDED_GRADIENTS(a, b), NO_REGRET(c, b))"
+    _paper(tmp_path, "target", [exact])
+    assert _confirms_structurally(tmp_path, "target", claim, source_target="target")
+    assert not _confirms_structurally(tmp_path, "target", claim, source_target="other")
+    assert not _confirms_structurally(tmp_path, "target", claim)
+    assert not _confirms_structurally(tmp_path, "target", claim + " garbage", source_target="target")
+    assert not _confirms_structurally(tmp_path, "target", "CAUSE(BOUNDED_GRADIENTS(b,a),NO_REGRET(c,b))",
+                                      source_target="target")
+    _paper(tmp_path, "target", [["NO_REGRET", "c", "b"],
+                               ["CAUSE", ["NO_REGRET", "c", "b"], ["COVERAGE", "a", "b"]]])
+    assert not _confirms_structurally(tmp_path, "target", claim, source_target="target")
+
+
+def test_unresolved_skolem_and_missing_grounding_fail_closed(tmp_path):
+    _paper(tmp_path, "target", [["R", "skolem:a", "b"], ["R", "a", "b"]],
+           {"skolem:a": "unknown entity", "a": "first"})
+    assert not _confirms_structurally(tmp_path, "target", "R(skolem:a,b)", source_target="target")
+    assert not _confirms_structurally(tmp_path, "target", "R(a,b)", source_target="target")
+
+
+def test_explicit_equivalence_requires_trusted_verifier_and_exact_binding(tmp_path):
+    fact = ["R", "b", "a"]
+    _paper(tmp_path, "candidate", [fact])
+    cert = {"source_target": "source", "projection": "R(a,b)",
+            "candidate_target": "candidate", "candidate_fact": fact,
+            "proof": {"fixture": "checked symmetry proof"}}
+    def verify_fixture(proof):
+        # Test double for an external proof kernel, not a production theorem.
+        return proof == cert
+    call = dict(source_target="source", equivalence_proof=cert)
+    assert not _confirms_structurally(tmp_path, "candidate", "R(a,b)", **call)
+    assert not _confirms_structurally(tmp_path, "candidate", "R(a,b)", **call,
+                                      verify_equivalence=lambda p: False)
+    assert _confirms_structurally(tmp_path, "candidate", "R(a,b)", **call,
+                                  verify_equivalence=verify_fixture)
+    # Even a permissive verifier cannot approve a certificate for the wrong claim.
+    assert not _confirms_structurally(tmp_path, "candidate", "R(a,c)", **call,
+                                      verify_equivalence=lambda p: True)
+
+
+def test_ambiguous_duplicate_namespace_fails_closed(tmp_path):
+    _paper(tmp_path, "target", [["R", "a", "b"]])
+    folder = tmp_path / "grounding" / "dgroups"
+    (folder / "duplicate.json").write_text((folder / "target.json").read_text())
+    assert not _confirms_structurally(tmp_path, "target", "R(a,b)", source_target="target")
