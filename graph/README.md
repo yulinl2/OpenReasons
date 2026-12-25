@@ -368,6 +368,8 @@ OpenPriors — end-to-end pipeline over 4 literatures
       the conformal procedure has a FIXED POINT — judged plausible.
 ```
 
+**Evaluation scope:** the deterministic gate validates schema, provenance and the generated projection's identity. It does not prove the recorded plausibility judgment, nor does a repeated judge verdict establish mathematical truth. Separate candidate generation, stochastic judgment, independent proof/refutation or unknown, and resources in any future transfer evaluation. Preserve rejected and unresolved candidates instead of reporting only accepted projections.
+
 This is the project's thesis made executable: *ingest grounded results → reconstruct each
 field's reasoning lineage → unify into one (object, attribute, relation) graph → discover
 cross-domain analogies unsupervised → transfer candidate inferences as conjectures → judge and
