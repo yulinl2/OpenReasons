@@ -40,7 +40,10 @@ def test_report_is_populated_from_the_live_pipeline():
     assert "C2 — contraction modulus" in md and "C4 — fixed-point uniform convergence" in md
     assert "C5 — OGD convergence/recurrence phase diagram" in md
     assert "C7 — regret vs. last-iterate" in md
-    assert "Prediction ledger — the arc closes" in md
+    assert "Prediction ledger — structural evidence and unresolved claims" in md
+    assert "candidate evidence: `adaptive_conformal_inference` (exact confirmation unresolved)" in md
+    assert "Exact structural confirmations: 0" in md
+    assert "historical object identity is not established without pinned source revisions" in md
     # the C4 experiment's confirmed fact (kappa < 1, root-n rate) is reported
     assert "κ=0.0210<1" in md and "1/√n" in md
 

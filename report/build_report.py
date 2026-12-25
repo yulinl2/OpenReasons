@@ -236,16 +236,17 @@ def build_markdown() -> str:
       "exactly δ(κ−1), the contraction-plus-drift interpolation C7 proposed.")
     w("")
 
-    # 8. the prediction ledger — the discover -> predict -> confirm arc
+    # 8. the prediction ledger — candidate evidence versus exact confirmation
     led = build_ledger(REPO)
     ls = led["summary"]
-    w("## 8. Prediction ledger — the arc closes")
+    w("## 8. Prediction ledger — structural evidence and unresolved claims")
     w("")
     w(f"The system is not only a novelty/analogy detector but an idea-generation-and-validation "
       f"engine. Of **{ls['n_conjectures']}** analogical conjectures it projected and judged "
       f"({ls['plausible']} plausible, {ls['uncertain']} uncertain, {ls['implausible']} "
       f"implausible), every uncertain one was refined into a research direction and carried to a "
-      f"numerical experiment, and the flagship prediction was confirmed against a real paper:")
+      f"numerical experiment. Exact structural confirmations: {ls['confirmed_by_real_paper']}; "
+      f"conjectures with candidate papers: {ls['with_confirmation_candidates']}. Historical verdicts are not proof. The exact gate compares current declared namespaces and ordered grounded arguments; historical object identity is not established without pinned source revisions:")
     w("")
     w("| conjecture | verdict | fate |")
     w("|---|---|---|")
@@ -253,20 +254,22 @@ def build_markdown() -> str:
         if e["confirmed_by"]:
             fate = (f"**confirmed** by real paper `{e['confirmed_by']['paper']}` "
                     f"(structurally verified)")
+        elif e["confirmation_candidates"]:
+            papers = ", ".join(f"`{c['paper']}`" for c in e["confirmation_candidates"])
+            fate = f"candidate evidence: {papers} (exact confirmation unresolved)"
         elif e["refined_into"]:
             fate = (f"→ research direction {e['refined_into']['id']} "
                     f"({e['refined_into']['scope']}), `{e['experiment'].split('.')[-1]}`")
         elif e["verdict"] == "plausible":
             fate = "open plausible prediction"
         else:
-            fate = "correctly rejected"
+            fate = "historically judged implausible"
         w(f"| {e['id']} — {e['statement'][:56].rstrip()}… | {e['verdict']} | {fate} |")
     w("")
-    w(f"The climax: **C6** — *\"the weighted conformal calibration procedure is a no-regret "
-      f"play\"* — was projected by analogy, judged plausible, and then **realized by a real "
-      f"published paper the system had never read** (Gibbs–Candès adaptive conformal inference), "
-      f"whose grounded facts verifiably contain the predicted no-regret play and the "
-      f"`NO_REGRET → COVERAGE` bridge. A prediction made by structure, confirmed by reality.")
+    w("C6 remains a historical plausible judgment. The linked Gibbs–Candès ACI paper "
+      "supports a related online-conformal mechanism, but it changes the original target "
+      "and argument bindings. Candidate evidence is retained; no exact mathematical "
+      "confirmation follows from the shared relation labels.")
     w("")
 
     # footer
