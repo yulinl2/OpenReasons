@@ -18,10 +18,9 @@ stationary ``d`` toward a skewed target, computes:
     functional.
 
 The defensible core it confirms: at ``mu = d`` the modulus is exactly ``gamma`` (the
-Bertsekas–Tsitsiklis weighted-norm contraction, ``||P||_{L2(d)} = 1``), and it grows
-monotonically with the mismatch — so a badly-weighted operator need not be a contraction at
-all (modulus > 1). The *modulus is governed by the change-of-measure functional*, exactly as
-the research direction proposed.
+Bertsekas–Tsitsiklis weighted-norm contraction, ``||P||_{L2(d)} = 1``), and the modulus grows along the tested interpolation. This restricted numerical control
+does not establish a general monotonic law or identification by chi-square alone. The
+same-mismatch counterexample below distinguishes contraction from non-contraction.
 """
 
 from __future__ import annotations
@@ -74,6 +73,24 @@ def chi2(d: list, mu: list) -> float:
     return sum(d[i] * d[i] / mu[i] for i in range(len(d))) - 1.0
 
 
+def same_mismatch_counterexample() -> dict:
+    """Two positive Markov chains, same d, mu and chi-square; opposite contraction status.
+
+    J has rows d=(1/2,1/2), so its weighted L2 norm under mu=(9/10,1/10)
+    is sqrt(sum(d_i**2 / mu_i))=5/3. P_e=(1-e)I+eJ is positive and
+    symmetric at both e=1/100 and e=1, hence has stationary d.
+    By the norm triangle inequality, gamma*norm(P_0.01) <= 453/500 < 1;
+    gamma*norm(P_1)=3/2 > 1, at the same chi-square value 16/9.
+    The norm evaluation below is a numerical cross-check of that exact argument.
+    """
+    d, mu, gamma = [0.5, 0.5], [0.9, 0.1], 0.9
+    chains = [[[1 - e / 2, e / 2], [e / 2, 1 - e / 2]]
+              for e in (0.01, 1.0)]
+    return {"d": d, "mu": mu, "gamma": gamma, "chains": chains,
+            "chi2": chi2(d, mu),
+            "moduli": [gamma * op_norm_L2mu(P, mu) for P in chains]}
+
+
 def run_experiment(n: int = 6, gamma: float = 0.9, trials: int = 5, sweep: int = 6,
                    seed: int = 0) -> dict:
     if sweep < 2:
@@ -102,7 +119,7 @@ def main(argv=None) -> int:
     gamma = rep["gamma"]
     print(f"research direction C2 — numerical test on {len(rep['trials'])} random "
           f"{rep['n_states']}-state Markov chains (gamma={gamma}):")
-    print(f"  claim: the L2(mu) contraction modulus is governed by chi^2(d || mu), the "
+    print(f"  exploratory sweep: L2(mu) contraction modulus vs chi^2(d || mu), the "
           f"change-of-measure mismatch between mu and the stationary d.\n")
     print(f"  one representative chain (trial 0 of {len(rep['trials'])}; the gate below checks "
           f"all {len(rep['trials'])}):")
@@ -123,13 +140,15 @@ def main(argv=None) -> int:
         # 2. modulus is non-decreasing as the mismatch (chi^2) grows along the sweep
         for a, b in zip(pts, pts[1:]):
             if b["chi2"] < a["chi2"] - eps or b["modulus"] < a["modulus"] - eps:
-                raise SystemExit("modulus must grow monotonically with the chi^2 mismatch")
+                raise SystemExit("seeded interpolation regression: modulus or mismatch decreased")
         # 3. a badly-mismatched weighting breaks contraction (modulus exceeds gamma)
         if pts[-1]["modulus"] <= gamma + 1e-3:
             raise SystemExit("a strongly mismatched mu should push the modulus above gamma")
-    print(f"\n  confirmed: modulus(mu=d) = gamma exactly, and it rises monotonically with "
-          f"chi^2(d||mu) until\n  the operator is no longer a contraction — the change-of-measure "
-          f"functional governs the modulus,\n  as research direction C2 proposed.")
+    print("\n  Observed on seeded interpolations: modulus(mu=d) = gamma, then rises with "
+          "chi^2. This is not a general identification result.")
+    witness = same_mismatch_counterexample()
+    print(f"  Same-mismatch counterexample: chi^2={witness['chi2']:.6f}, "
+          f"moduli={witness['moduli'][0]:.6f}, {witness['moduli'][1]:.6f}")
     return 0
 
 

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OpenPriors</title>
+<title>OpenReasons</title>
 <style>
 /* ============================================================
-   OpenPriors dashboard — self-contained, no external requests
+   OpenReasons dashboard — self-contained, no external requests
    ============================================================ */
 
 /* ---------- Design tokens ---------- */
@@ -359,7 +359,7 @@ h1,h2,h3{margin:0 0 .4em;}
 <!-- ================= NAV ================= -->
 <header class="nav">
   <div class="nav-inner">
-    <div class="brand"><span class="dot"></span>OpenPriors</div>
+    <div class="brand"><span class="dot"></span>OpenReasons</div>
     <nav class="tabs" role="tablist" aria-label="Views">
       <button class="tab active" role="tab" id="tab-story" aria-controls="view-story" data-view="story" aria-selected="true">🎈 Story</button>
       <button class="tab" role="tab" id="tab-map" aria-controls="view-map" data-view="map" aria-selected="false">🗺️ The Map</button>
@@ -373,7 +373,7 @@ h1,h2,h3{margin:0 0 .4em;}
   <!-- ===== VIEW 1: STORY ===== -->
   <section class="view active" id="view-story" role="tabpanel" aria-labelledby="tab-story" tabindex="0">
     <div class="hero">
-      <h1>OpenPriors</h1>
+      <h1>OpenReasons</h1>
       <p class="tagline">A machine that reads hard science, draws it as <b>dots &amp; arrows</b>, and notices when two different fields are secretly telling the <b>same story</b>.</p>
     </div>
 
@@ -391,12 +391,12 @@ h1,h2,h3{margin:0 0 .4em;}
           <div class="approx">≈</div>
           <div class="bubble" style="background:#22c55e">⛰️</div>
         </div>
-        <p><b>Different words. Same skeleton.</b> It found this with <b>zero hints</b>.</p>
+        <p><b>Different words. Same skeleton.</b> It found this pattern in the supplied encodings.</p>
       </div>
       <div class="card step">
         <span class="big-emoji">💡</span>
         <h3>3. It guesses new ideas</h3>
-        <p>It carries a shape into a new field to invent a fresh idea — and a checker rates each guess:</p>
+        <p>It carries a shape into a new field to propose a candidate analogy — the recorded judgments are not proofs:</p>
         <div class="verdict-demo"><span>👍</span><span>🤔</span><span>👎</span></div>
       </div>
     </div>
@@ -410,35 +410,35 @@ h1,h2,h3{margin:0 0 .4em;}
 
   <!-- ===== VIEW 2: THE MAP ===== -->
   <section class="view" id="view-map" role="tabpanel" aria-labelledby="tab-map" tabindex="0">
-    <div class="section-title">🌟 The big discovery</div>
+    <div class="section-title">🌟 A candidate structural analogy</div>
     <div class="card">
       <div class="disc-svg-wrap" id="discoveryGraph"><!-- SVG injected --></div>
-      <div class="disc-caption">These 4 play the <b>SAME role</b> — discovered with zero hints.</div>
+      <div class="disc-caption">These 4 play the <b>SAME role</b> — computed within supplied claim encodings.</div>
     </div>
 
     <div class="section-title">🗺️ The map of results</div>
-    <p class="section-sub">One column per field. Cards sorted simplest → richest. A novelty meter shows how brand-new each result is (100% = a field's base result, low% = a small tweak of something known).</p>
+    <p class="section-sub">One column per field. Cards sorted simplest → richest. The historical novelty meter is a structural residual score relative to the encoded library, not a measure of scientific novelty.</p>
     <div class="domain-cols" id="domainCols"><!-- filled by JS --></div>
   </section>
 
   <!-- ===== VIEW 3: DISCOVERIES ===== -->
   <section class="view" id="view-disc" role="tabpanel" aria-labelledby="tab-disc" tabindex="0">
     <div class="section-title">💭 Guesses it made</div>
-    <p class="section-sub">It carried a shape from one field into another to invent an idea. A checker judged each one.</p>
+    <p class="section-sub">It carried a shape from one field into another to propose a candidate inference. The recorded judgments are not independent scientific validation.</p>
     <div class="grid-2" id="conjectures"><!-- filled --></div>
 
     <div class="section-title">🧭 Open quests</div>
-    <p class="section-sub">The plausible guesses that became real research questions.</p>
+    <p class="section-sub">Historical candidate research questions.</p>
     <div class="grid-2" id="directions"><!-- filled --></div>
 
-    <div class="section-title">🔬 It ran an experiment!</div>
+    <div class="section-title">🔬 Restricted numerical control</div>
     <div class="card">
       <div id="expChart"><!-- SVG injected --></div>
-      <div class="chart-caption">The system tested its <b>OWN</b> idea. The dots climb past the red line — exactly as it predicted.</div>
+      <div class="chart-caption">One representative seeded chain: the modulus rises along the selected weighting interpolation. This is not a general law. Equal χ² can yield opposite contraction status: see the <a href="https://github.com/yulinl2/OpenReasons/blob/main/REPORT.md">technical report</a>.</div>
     </div>
 
     <div class="section-title">📊 Novelty-o-meter</div>
-    <p class="section-sub">Every result ranked by how new its structure is.</p>
+    <p class="section-sub">Results ranked by structural residual relative to the encoded library, not established novelty.</p>
     <div class="card" id="noveltyChart"><!-- filled --></div>
   </section>
 
@@ -458,8 +458,8 @@ h1,h2,h3{margin:0 0 .4em;}
     <div class="card"><div id="rolesTable"></div></div>
 
     <div class="footer card" style="margin-top:30px;">
-      <div>Built by <b>OpenPriors</b> — grounded end to end, every claim CI-gated.</div>
-      <div style="margin-top:6px;"><a href="https://github.com/yulinl2/OpenPriors">github.com/yulinl2/OpenPriors</a></div>
+      <div>Built by <b>OpenReasons</b> — source-linked claim-encoding instrument; CI checks implementation constraints, not scientific truth.</div>
+      <div style="margin-top:6px;"><a href="https://github.com/yulinl2/OpenReasons">github.com/yulinl2/OpenReasons</a></div>
       <div style="margin-top:10px;">Run it yourself: <code>make setup &amp;&amp; make pipeline</code></div>
     </div>
   </section>
