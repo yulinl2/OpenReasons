@@ -1,14 +1,14 @@
-# OpenPriors — research audit report
+# OpenReasons — historical pipeline evidence report
 
 > **Auto-generated** from the live pipeline by `report/build_report.py`. Every figure below is computed from the same code paths `make pipeline` runs — do not edit by hand; run `make report` to regenerate. A CI gate fails if this file is stale.
 
-OpenPriors reads a body of mathematical results as one typed *(object, attribute, relation)* graph and runs a closed research loop over it: **discover → predict → evaluate → investigate → experiment**. It situates each result among its priors, finds what it is structurally analogous to in another field, predicts what that analogy implies, tells the sound predictions from the spurious, refines the open ones into research directions, and runs their proposed numerical experiments — every step grounded and CI-gated.
+OpenReasons is primarily a claim/document decomposition and source-linked formal encoding instrument (owner scope, 2026-10-16); the separate OpenPriors programme studies novelty, provenance and reconstructability. This report preserves the historical structural-matching pipeline, candidate judgments and numerical controls. CI verifies declared implementation invariants, not scientific novelty, mathematical truth or semantic completeness.
 
 At a glance: **5 literatures**, **12 results**, **40 cross-domain analogies**, **7 judged conjectures**, **4 research directions**, over a unified graph of **215 nodes / 517 edges**.
 
-## 1. The four literatures
+## 1. Encoded literatures
 
-| Field | Results | Mean novelty | Most novel (score) |
+| Field | Results | Mean structural residual | Largest structural residual (score) |
 |---|---|---|---|
 | Conformal prediction | 4 | 0.734 | `importance_weighting` (1.000) |
 | Optimization | 2 | 0.700 | `banach_contraction` (1.000) |
@@ -16,11 +16,11 @@ At a glance: **5 literatures**, **12 results**, **40 cross-domain analogies**, *
 | Concentration | 2 | 0.643 | `mcdiarmid_concentration` (1.000) |
 | Online learning | 2 | 0.643 | `online_gradient_descent` (1.000) |
 
-*Novelty = 1 − best-prior structural coverage (a prior must be no larger than the result it covers, so a descendant can't 'explain away' its ancestor).*
+*Historical score named novelty = 1 − best-prior structural coverage, not a validated scientific novelty measure (a prior must be no larger than the result it covers, so a descendant can't 'explain away' its ancestor).*
 
 ## 2. Reasoning lineage
 
-Each field's development line, recovered from grounded structure alone (no citation metadata) — objects are results, the relation is *extends*, attributes are the residual novelty:
+Candidate links between encoded results, computed from grounded structure alone (no citation metadata) — objects are results, the relation is *extends*, attributes are the structural residual; historical descent is not established:
 
 - **Conformal prediction**: `weighted_conformal` → `arxiv-2006.06138-main` (novelty 0.222)
 - **Conformal prediction**: `split_conformal` → `weighted_conformal` (novelty 0.714)
@@ -31,7 +31,7 @@ Each field's development line, recovered from grounded structure alone (no citat
 
 ## 3. Cross-domain analogies
 
-Discovered by the structure-mapping engine with **roles read from CAUSE structure, unsupervised** — no hand-coded correspondences. Each edge aligns a structural-property/guarantee pair across two literatures:
+Discovered by the structure-mapping engine with **roles read from CAUSE structure, unsupervised** within the supplied encodings — the chosen CAUSE labels are prior structure. Each edge aligns a structural-property/guarantee pair across two literatures:
 
 | A | B | SME score | correspondences |
 |---|---|---|---|
@@ -121,11 +121,11 @@ The *uncertain*-judged conjectures refined into precise, citation-grounded progr
 
 ## 7. Numerical experiments
 
-Every committed research direction carried through to computation, in pure Python (project doctrine):
+Historical numerical controls, not independent confirmations of research discovery, in pure Python (project doctrine):
 
 ### C2 — contraction modulus vs. change-of-measure (finite MDP)
 
-On random 6-state Markov chains (γ=0.9), the L2(μ) contraction modulus of the projected Bellman operator, as the weighting μ moves away from the stationary d:
+Representative trial 0 of five seeded random 6-state Markov chains (γ=0.9), the L2(μ) contraction modulus of the discounted Markov operator γP, as the weighting μ moves away from the stationary d:
 
 | χ²(d‖μ) | L2(μ) modulus |
 |---|---|
@@ -136,13 +136,15 @@ On random 6-state Markov chains (γ=0.9), the L2(μ) contraction modulus of the 
 | 0.5868 | 1.1022 |
 | 1.0131 | 1.2281 |
 
-At μ=d the modulus is exactly γ=0.9 (Bertsekas–Tsitsiklis, ‖P‖_L2(d)=1); it rises monotonically with the χ² mismatch until the operator is no longer a contraction.
+At μ=d the modulus is exactly γ=0.9 (weighted stationary L2 norm). The reported monotonic increase is for the restricted interpolation, not a general identification result.
+
+**Counterexample to identification by χ² alone.** Let d=(1/2,1/2), μ=(9/10,1/10), γ=9/10, χ²(d‖μ)=16/9, and J have every entry 1/2. Both Pε=(1−ε)I+εJ (ε=1/100 and ε=1) are positive symmetric stochastic matrices with the same stationary d. Since ‖J‖_L2(μ)=√(1+χ²)=5/3, the triangle inequality gives γ‖P₀.₀₁‖≤(9/10)(99/100+5/300)=453/500<1; at ε=1 the modulus is exactly 3/2>1. The numerical cross-check gives 0.903020 and 1.500000. The mismatch cannot determine the modulus or even contraction status without operator information. This does not refute valid mismatch-dependent bounds under additional premises. For a sharper characterization, test candidate functionals jointly with operator geometry.
 
 ### C4 — fixed-point uniform convergence (Gaussian-mixture EM)
 
-On the Balakrishnan–Wainwright–Yu symmetric 2-Gaussian-mixture EM operator M(θ)=E[X·tanh(Xθ/σ²)] (θ*=3.0, σ=1.0): population fixed point M(θ*)=θ* recovered as 3.000000, local contraction modulus κ=0.0210<1. The Banach bound ‖θ̂ₙ−θ*‖ ≤ εₙ/(1−κ) holds for every sample:
+On the Balakrishnan–Wainwright–Yu symmetric 2-Gaussian-mixture EM operator M(θ)=E[X·tanh(Xθ/σ²)] (θ*=3.0, σ=1.0): population fixed point M(θ*)=θ* recovered as 3.000000, local derivative-grid maximum κ=0.0210<1. Known Banach perturbation bound, illustrated using finite-grid estimates (30 simulations per n):
 
-| n | εₙ (sup‖Mₙ−M‖) | fixed-point error | bound εₙ/(1−κ) | εₙ·√n |
+| n | εₙ (41-point grid max) | fixed-point error | bound εₙ/(1−κ) | εₙ·√n |
 |---|---|---|---|---|
 | 100 | 0.0841 | 0.0827 | 0.0859 | 0.841 |
 | 200 | 0.0618 | 0.0607 | 0.0632 | 0.875 |
@@ -150,7 +152,7 @@ On the Balakrishnan–Wainwright–Yu symmetric 2-Gaussian-mixture EM operator M
 | 800 | 0.0243 | 0.0238 | 0.0248 | 0.686 |
 | 1600 | 0.0234 | 0.0230 | 0.0239 | 0.936 |
 
-The fixed-point error tracks the bound within a few percent and decays at the 1/√n uniform-convergence rate — recovering the BWY guarantee from an operator-class argument.
+The errors in this one symmetric mixture track the known bound; the root-n pattern is a numerical reproduction at five sample sizes, not a proof of uniform convergence or a new generator. The population expectation uses a finite quadrature.
 
 ### C5 — OGD convergence/recurrence phase diagram vs. the spectral radius
 
@@ -174,7 +176,7 @@ Direction C5 — generated, judged *uncertain*, and refined in the same loop —
 | 0.00 | 1.00 | 1.0050 | 1.0050 | boundary |
 | 0.00 | 2.00 | 1.0198 | 1.0198 | diverge |
 
-The empirical per-step rate equals ρ in every cell (the OGD map is a scaled rotation); the Banach condition η<2μ/L² is exactly ρ<1; and at the bilinear pole the averaged play converges toward the equilibrium (dist 0.07) while the last iterate wanders away (dist 5.12) — no attracting fixed point, exactly the C5 dichotomy.
+The empirical per-step rate equals ρ in every cell (the OGD map is a scaled rotation); the Banach condition η<2μ/L² is exactly ρ<1; and at the bilinear pole the averaged play converges toward the equilibrium (dist 0.07) while the last iterate wanders away (dist 5.12) — no attracting fixed point, a finite illustration of C5. For a scaled rotation M, the one-step norm equals ρ by construction; these cells check the recurrence, not discovery.
 
 ### C7 — regret vs. last-iterate: the price of adversarial robustness
 
@@ -186,11 +188,11 @@ Direction C7 proposed quadratics f_t(x)=½(x−c_t)ᵀdiag(1,κ)(x−c_t) across
 | 10 | 0.9000 | -1.00 | 2.8e-16 | 1.5e-03 | 1.000 |
 | 100 | 0.9900 | -1.00 | 2.7e-15 | 1.6e-02 | 1.000 |
 
-The same curvature modulus drives both theorems through a lossy bridge: the informed step contracts geometrically at exactly 1−1/κ while the regret-optimal schedule (stable regret/log T) decays only polynomially (exponent −1) — a **price of robustness** that grows with conditioning and vanishes at κ=1; under drift the informed iterate tracks at exactly δ(κ−1), the contraction-plus-drift interpolation C7 proposed.
+The same curvature modulus drives both theorems through a lossy bridge: the informed step contracts geometrically at exactly 1−1/κ while the regret-optimal schedule (stable regret/log T) decays only polynomially (exponent −1) — a **price of robustness** that grows with conditioning in this particular schedule and vanishes at κ=1; under drift the informed iterate tracks at exactly δ(κ−1). Both schedules know the curvature; the proposed parameter-free algorithm and lower bound remain untested.
 
 ## 8. Prediction ledger — structural evidence and unresolved claims
 
-The system is not only a novelty/analogy detector but an idea-generation-and-validation engine. Of **7** analogical conjectures it projected and judged (2 plausible, 4 uncertain, 1 implausible), every uncertain one was refined into a research direction and carried to a numerical experiment. Exact structural confirmations: 0; conjectures with candidate papers: 1. Historical verdicts are not proof. The exact gate compares current declared namespaces and ordered grounded arguments; historical object identity is not established without pinned source revisions:
+Of **7** analogical conjectures it projected and judged (2 plausible, 4 uncertain, 1 implausible), every uncertain one was refined into a research direction and carried to a numerical control. These controls do not settle the open research directions. Exact structural confirmations: 0; conjectures with candidate papers: 1. Historical verdicts are not proof. The exact gate compares current declared namespaces and ordered grounded arguments; historical object identity is not established without pinned source revisions:
 
 | conjecture | verdict | fate |
 |---|---|---|
@@ -211,7 +213,7 @@ For C6, "0 exact confirmations" holds by construction, not as an empirical findi
 ```
 make setup        # pinned deps, pure-Python
 make pipeline     # the unified graph + discover/predict/evaluate
-make experiment   # the C2 + C4 numerical experiments
+make experiment   # the four historical numerical controls
 make report       # regenerate this file
 make test         # every epic's unit tests + integration
 ```

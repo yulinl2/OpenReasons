@@ -13,7 +13,7 @@ REPO = ROOT.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from graphstore.experiment_c2 import (_stationary, _stochastic, chi2, op_norm_L2mu,
-                                      run_experiment)
+                                      run_experiment, same_mismatch_counterexample)
 
 REP = run_experiment(seed=0)
 
@@ -25,7 +25,7 @@ def test_modulus_at_stationary_is_exactly_gamma():
         assert abs(tr["points"][0]["modulus"] - g) < 1e-3
 
 
-def test_modulus_grows_monotonically_with_chi2_mismatch():
+def test_seeded_interpolation_regression():
     for tr in REP["trials"]:
         pts = tr["points"]
         for a, b in zip(pts, pts[1:]):
@@ -33,7 +33,7 @@ def test_modulus_grows_monotonically_with_chi2_mismatch():
             assert b["modulus"] >= a["modulus"] - 1e-4
 
 
-def test_strong_mismatch_breaks_contraction():
+def test_seeded_sweep_includes_noncontraction():
     # a badly-weighted operator need not be a contraction at all (modulus > gamma, even > 1)
     for tr in REP["trials"]:
         assert tr["points"][-1]["modulus"] > REP["gamma"] + 1e-3
@@ -73,3 +73,22 @@ def test_experiment_realizes_the_committed_c2_research_direction():
     art = json.loads((REPO / "graph" / "evaluations" / "research_directions.json").read_text())
     c2 = next(d for d in art["directions"] if d["id"] == "C2")
     assert "finite MDP" in c2["next_step"] and "chi-square" in c2["next_step"]
+
+def test_same_mismatch_cannot_determine_contraction():
+    from fractions import Fraction
+
+    witness = same_mismatch_counterexample()
+    d, mu = witness["d"], witness["mu"]
+    for P in witness["chains"]:
+        assert all(p > 0 for row in P for p in row)
+        assert all(abs(sum(row) - 1) < 1e-12 for row in P)
+        assert all(abs(x - y) < 1e-12 for x, y in zip(_stationary(P), d))
+    assert abs(witness["chi2"] - 16 / 9) < 1e-12
+    # Independent exact upper bound from triangle inequality and rank-one norm.
+    gamma, e, j_norm = Fraction(9, 10), Fraction(1, 100), Fraction(5, 3)
+    upper = gamma * (1 - e + e * j_norm)
+    assert upper == Fraction(453, 500) < 1
+    exact_other = gamma * j_norm
+    assert exact_other == Fraction(3, 2) > 1
+    assert witness["moduli"][0] <= float(upper) + 1e-12
+    assert abs(witness["moduli"][1] - float(exact_other)) < 1e-12

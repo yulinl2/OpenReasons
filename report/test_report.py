@@ -44,8 +44,12 @@ def test_report_is_populated_from_the_live_pipeline():
     assert "candidate evidence: `adaptive_conformal_inference` (exact confirmation unresolved)" in md
     assert "Exact structural confirmations: 0" in md
     assert "historical object identity is not established without pinned source revisions" in md
-    # the C4 experiment's confirmed fact (kappa < 1, root-n rate) is reported
-    assert "κ=0.0210<1" in md and "1/√n" in md
+    # the C4 finite-grid estimate and known-result reproduction are labeled
+    assert "κ=0.0210<1" in md and "root-n pattern" in md
+    assert "Counterexample to identification by χ² alone" in md
+    assert "453/500<1" in md and "3/2>1" in md
+    assert "parameter-free algorithm and lower bound remain untested" in md
+    assert "not independent confirmations of research discovery" in md
 
 
 def test_committed_report_is_not_stale():
