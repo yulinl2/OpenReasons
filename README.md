@@ -1,6 +1,6 @@
 # OpenReasons
 
-> New session, no instructions? Start at MetaProof `ledgers/ROOT-SEED.md` ( https://github.com/yulinl2/MetaProof/blob/main/ledgers/ROOT-SEED.md ), first screen, then this file (the owner, 2026-10-04; MetaProof #263).
+> Start with the current scope below and [CLAUDE.md](CLAUDE.md). The old October cross-repository seat bootstrap is historical, not a dispatch authority.
 
 > *Open-source your ideas, not just your code.*
 
