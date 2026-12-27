@@ -38,6 +38,7 @@ def build_model() -> dict:
     from graphstore.novelty_graph import result_novelty
     from graphstore.query import extends_chain
     from graphstore.experiment_c2 import run_experiment
+    from graphstore.discover import current_projection
 
     g, domains, ascension, analogies = build_multidomain_graph(REPO)
     pooled = {}
@@ -82,7 +83,7 @@ def build_model() -> dict:
     roles = dict(sorted(ascension.items()))
 
     evals = json.loads((REPO / "graph" / "evaluations" / "conjecture_evaluations.json").read_text())
-    directions = json.loads((REPO / "graph" / "evaluations" / "research_directions.json").read_text())
+    scope = current_projection(REPO)
     exp = run_experiment(seed=0)
     exp_points = exp["trials"][0]["points"]
 
@@ -96,17 +97,16 @@ def build_model() -> dict:
              "reasoning": e["reasoning"], "related": e["related_known_work"],
              "projection": e["projection"], "base": e["source_base"], "target": e["source_target"]}
             for e in evals["evaluations"]],
-        "directions": [
-            {"id": d["id"], "precise": d["precise_statement"], "established": d["whats_established"],
-             "open": d["open_question"], "next": d["next_step"], "scope": d["scope_verdict"]}
-            for d in directions["directions"]],
+        "directions": scope["active_directions"],
+        "historical_directions": scope["archived_directions"],
+        "successor_candidates": scope["successor_candidates"],
         "experiment": {"gamma": exp["gamma"], "n_states": exp["n_states"],
                        "points": [{"chi2": round(p["chi2"], 4), "modulus": round(p["modulus"], 4)}
                                   for p in exp_points]},
         "stats": g.stats(),
         "counts": {"literatures": len(domains), "results": len(results),
                    "analogies": len(edges), "conjectures": len(evals["evaluations"]),
-                   "directions": len(directions["directions"])},
+                   "directions": scope["active_count"], "historical_directions": scope["historical_count"]},
     }
 
 

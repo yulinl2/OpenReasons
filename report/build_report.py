@@ -56,7 +56,7 @@ def build_markdown() -> str:
     w("")
     w(f"At a glance: **{c['literatures']} literatures**, **{c['results']} results**, "
       f"**{c['analogies']} cross-domain analogies**, **{c['conjectures']} judged conjectures**, "
-      f"**{c['directions']} research directions**, over a unified graph of "
+      f"**{c['directions']} current research directions**, **{c['historical_directions']} archived directions**, over a unified graph of "
       f"**{m['stats']['n_nodes']} nodes / {m['stats']['n_edges']} edges**.")
     w("")
 
@@ -139,17 +139,20 @@ def build_markdown() -> str:
         w(f"  - reasoning: {cj['reasoning']}")
     w("")
 
-    # 6. research directions
-    w("## 6. Research directions")
+    # 6. current and historical research directions
+    w("## 6. Research directions: current scope and history")
     w("")
-    w("The *uncertain*-judged conjectures refined into precise, citation-grounded programs "
-      "(Epic Y):")
+    w("No reviewed active research launch follows from the historical discovery verdicts. "
+      "Original proposals and numerical controls remain archived; successor questions are unresolved candidates only.")
     w("")
-    for d in m["directions"]:
-        w(f"### {d['id']} — {d['scope']}")
-        w(f"- **Precise statement**: {d['precise']}")
-        w(f"- **Open question**: {d['open']}")
-        w(f"- **Next step**: {d['next']}")
+    for d in m["historical_directions"]:
+        h=d["historical"]
+        w(f"### {h['id']} — archived ({d['state']})")
+        w(f"- **Current scope**: {d['reason']}")
+        w(f"- **Unresolved successor (not dispatch)**: {d['successor_question']}")
+        w(f"- **Historical precise statement**: {h['precise_statement']}")
+        w(f"- **Historical open question**: {h['open_question']}")
+        w(f"- **Historical next step (not active)**: {h['next_step']}")
         w("")
 
     # 7. experiments
@@ -254,7 +257,7 @@ def build_markdown() -> str:
     w("")
     w(f"Of **{ls['n_conjectures']}** analogical conjectures it projected and judged "
       f"({ls['plausible']} plausible, {ls['uncertain']} uncertain, {ls['implausible']} "
-      f"implausible), every uncertain one was refined into a research direction and carried to a "
+      f"implausible), every historical uncertain one was refined into an archived direction and carried to a "
       f"numerical control. These controls do not settle the open research directions. Exact structural confirmations: {ls['confirmed_by_real_paper']}; "
       f"conjectures with candidate papers: {ls['with_confirmation_candidates']}. Historical verdicts are not proof. The exact gate compares current declared namespaces and ordered grounded arguments; historical object identity is not established without pinned source revisions:")
     w("")
@@ -268,7 +271,7 @@ def build_markdown() -> str:
             papers = ", ".join(f"`{c['paper']}`" for c in e["confirmation_candidates"])
             fate = f"candidate evidence: {papers} (exact confirmation unresolved)"
         elif e["refined_into"]:
-            fate = (f"→ research direction {e['refined_into']['id']} "
+            fate = (f"→ historical direction {e['refined_into']['id']} "
                     f"({e['refined_into']['scope']}), `{e['experiment'].split('.')[-1]}`")
         elif e["verdict"] == "plausible":
             fate = "open plausible prediction"
@@ -293,7 +296,8 @@ def build_markdown() -> str:
     w("```")
     w("make setup        # pinned deps, pure-Python")
     w("make pipeline     # the unified graph + discover/predict/evaluate")
-    w("make experiment   # the four historical numerical controls")
+    w("make experiment   # reviewed current scope (no launch)")
+    w("make historical-controls  # explicit archived numerical controls")
     w("make report       # regenerate this file")
     w("make test         # every epic's unit tests + integration")
     w("```")

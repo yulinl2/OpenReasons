@@ -427,9 +427,12 @@ h1,h2,h3{margin:0 0 .4em;}
     <p class="section-sub">It carried a shape from one field into another to propose a candidate inference. The recorded judgments are not independent scientific validation.</p>
     <div class="grid-2" id="conjectures"><!-- filled --></div>
 
-    <div class="section-title">🧭 Open quests</div>
-    <p class="section-sub">Historical candidate research questions.</p>
+    <div class="section-title">🧭 Current research dispatch</div>
+    <p class="section-sub">Only reviewed active directions appear here. This archive authorizes no research launch.</p>
     <div class="grid-2" id="directions"><!-- filled --></div>
+    <div class="section-title">📁 Historical directions and unresolved successor questions</div>
+    <p class="section-sub">Preserved original proposals are not current next steps; successor questions are candidates only.</p>
+    <div class="grid-2" id="historicalDirections"><!-- filled --></div>
 
     <div class="section-title">🔬 Restricted numerical control</div>
     <div class="card">
@@ -754,7 +757,7 @@ h1,h2,h3{margin:0 0 .4em;}
   function scopeClass(s){ return 's-'+String(s||'narrow'); }
   function buildDirections(){
     const wrap = document.getElementById('directions');
-    if(!directions.length){ wrap.innerHTML='<div class="empty">No open quests yet.</div>'; return; }
+    if(!directions.length){ wrap.innerHTML='<div class="empty">No reviewed active research directions.</div>'; return; }
     wrap.innerHTML='';
     directions.forEach(d=>{
       const el = document.createElement('div');
@@ -772,6 +775,21 @@ h1,h2,h3{margin:0 0 .4em;}
     });
   }
   buildDirections();
+  function buildHistoricalDirections(){
+    const rows=Array.isArray(D.historical_directions)?D.historical_directions:[];
+    const wrap=document.getElementById('historicalDirections');
+    rows.forEach(entry=>{
+      const d=entry.historical, el=document.createElement('div');
+      el.className='card quest-card';
+      el.innerHTML=`<h3>${esc(d.id)} — archived</h3><p>${esc(entry.state)}</p><p>${esc(entry.reason)}</p>
+        <div class="quest-field"><span class="q-lbl">Unresolved successor (not dispatch)</span>${esc(entry.successor_question)}</div>
+        <details><summary>Original historical proposal (not active)</summary>
+        <p>${esc(d.precise_statement)}</p><p>${esc(d.whats_established)}</p><p>${esc(d.open_question)}</p><p>${esc(d.next_step)}</p>
+        </details>`;
+      wrap.appendChild(el);
+    });
+  }
+  buildHistoricalDirections();
 
   // ================= DISCOVERIES: experiment chart =================
   function buildExpChart(){

@@ -60,3 +60,11 @@ def test_committed_report_is_not_stale():
 def test_report_has_a_reproducibility_footer():
     md = _md()
     assert "make report" in md and "make pipeline" in md
+
+
+def test_current_scope_is_not_historical_dispatch():
+    md=_md()
+    assert "**0 current research directions**, **4 archived directions**" in md
+    assert md.count("**Historical next step (not active)**")==4
+    assert md.count("**Unresolved successor (not dispatch)**")==4
+    assert "old_scalar_identification_refuted" in md

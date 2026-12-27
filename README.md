@@ -128,8 +128,8 @@ The graph layer (M–U) runs a demonstration on encoded mathematical results fro
 | **analogy** (`crossdomain`, `multidomain`) | discover cross-domain analogies, **roles read from CAUSE structure, unsupervised** | *weighted-exchangeability : coverage :: contraction : convergence :: uniform-convergence : generalization :: bounded-martingale : concentration* — role inferred from the supplied CAUSE encodings; not independent semantic discovery |
 | **transfer** (`transfer`) | project candidate inferences as conjectures | *"by analogy with Banach, the conformal procedure has a **fixed point**"* (an invented object) |
 | **evaluate** (`evaluate`) | an in-session sub-agent judges each conjecture; a deterministic gate checks the recorded verdict and grounding | fixed-point conjecture **plausible** (recovers conformal self-consistency); a capacity conjecture **implausible** (conformal is distribution-free) |
-| **investigate** (`discover`) | refine the *uncertain*-judged conjectures into precise, citation-grounded research directions | the "ERM operator fixed point" conjecture becomes a *fixed-point uniform-convergence* program (C4) |
-| **experiment** (`experiment_c2/c4/c5/c7`) | Numerical controls | C2: restricted weighting sweep and counterexample to identification by χ² alone; C4: known Gaussian-mixture EM bound reproduced on a finite grid; C5 and C7: closed-form recurrence checks. None independently validates scientific generator discovery. |
+| **investigate** (`discover`) | project reviewed current scope from the preserved historical direction artifact | historical C2/C4/C5/C7 plans are archived; successor questions unresolved; no active research launch |
+| **historical controls** (`make historical-controls`) | Explicit reproducibility/regression command (not current research dispatch) | C2: restricted weighting sweep and counterexample to identification by χ² alone; C4: known Gaussian-mixture EM bound reproduced on a finite grid; C5 and C7: closed-form recurrence checks. None independently validates scientific generator discovery. |
 | **query** (`dsl`) | interrogate the graph | one path runs from a conformal theorem through the analogy web into a learning-theory result |
 
 The pipeline runs end to end, but candidate judgments and small numerical controls are not
@@ -151,3 +151,5 @@ construction and verification costs. Distinguish tool regression tests, known-re
 reproduction and genuine held-out experimental evidence. The broader OpenPriors novelty
 estimand and real scientific prediction remain open; scaling the historical graph does not
 resolve these issues.
+
+The default `make experiment` command now reads the reviewed current research scope and launches nothing. Use `python -m graphstore.discover --historical` only to inspect the original archived next steps; `make historical-controls` explicitly replays the older numerical controls. All current readers use `graphstore.discover.current_projection` and fail closed when the pinned historical/evidence payload changes.

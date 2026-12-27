@@ -287,39 +287,18 @@ node automatically. `graphstore.dsl` exposes `novelty_of(result)` and `most_nove
 
 ## From evaluation to discovery (`graphstore.discover`, Epic Y)
 
-Epic Q sorted the conjectures into plausible / uncertain / implausible. The **uncertain** ones
-are the interesting residue — neither clearly known nor clearly false, i.e. genuinely *open*.
-This stage sharpens them: an in-session sub-agent (no API call) refines each open conjecture
-into a precise **research direction** — a technically-sharpened statement, what's already
-established (with citations), the precise open question, and one concrete next step — committed
-as `graph/evaluations/research_directions.json` and gated deterministically (each direction
-must anchor to a conjecture the evaluation flagged `uncertain`).
+Epic Q historically judged the candidate conjectures plausible / uncertain / implausible. Epic Y refined the then-uncertain subset into the preserved `graph/evaluations/research_directions.json`. The historical verifier still checks the original exact set and fields; a past uncertain judgment is not current authority to relaunch that plan.
 
-```
-discovery loop: 2 open conjectures refined into research directions
-  scope: {'narrow': 1, 'promising': 1}
-  [promising] C4: ... many M-estimators are defined by an estimating-equation/self-consistency
-                  fixed point T_n(theta)=theta ... uniform convergence transfers the population
-                  fixed point to the empirical one
-      open: can uniform-convergence rates be packaged as a perturbation bound on fixed points,
-            ||theta_n - theta*|| <= eps_n/(1-kappa), and what's the weakest condition on the
-            OPERATOR class (vs the loss class) that yields it?
-      next: prove a 'fixed-point uniform convergence' theorem; instantiate for Gaussian-mixture
-            EM to recover the Balakrishnan–Wainwright–Yu rate from an operator-class argument
-```
-
-So the analogy `banach ~~ vc-generalization` — whose raw conjecture "the uniform-convergence
-operator has a fixed point" the judge called type-incorrect — is *refined* into a real,
-citable research program about fixed-point uniform convergence of M-estimators. The loop now
-runs **discover → predict → evaluate → investigate**, every step grounded and gated.
+After the merged [scope correction #75](https://github.com/yulinl2/OpenReasons/pull/75), the current projection of that same artifact archives the four original C2/C4/C5/C7 plans and retains distinct unresolved successor questions. There are currently no reviewed active research launches. The default command reads this current projection; the historical flag is explicit:
 
 ```bash
 PYTHONPATH=graph/src:retrieval/src:analogy/src:grounding/src decomposer/.venv/bin/python -m graphstore.discover
+PYTHONPATH=graph/src:retrieval/src:analogy/src:grounding/src decomposer/.venv/bin/python -m graphstore.discover --historical
 ```
 
 ## Closing the loop with computation (`graphstore.experiment_c2`, Epic Z)
 
-The discovery loop *proposed* research directions; this **runs one of them**. Direction C2's
+The historical discovery loop proposed research directions; this explicitly replays one archived numerical control. Direction C2's
 next step was to "test tightness numerically on small finite MDPs by comparing the operator
 Lipschitz modulus against the candidate functionals across a sweep of sampling distributions."
 So the system tests its own proposal — in pure Python (no numpy) — on random finite Markov
@@ -334,13 +313,7 @@ research direction C2 — numerical test on 5 random 6-state Markov chains (gamm
           1.0131           1.2281  (no longer a contraction: modulus > 1)
 ```
 
-At `mu = d` (the stationary/visitation distribution) the L2(mu) modulus is **exactly gamma** —
-the Bertsekas–Tsitsiklis weighted-norm contraction (`||P||_{L2(d)} = 1`) — and it rises
-**monotonically with `chi^2(d || mu)`**, the change-of-measure functional, until the operator
-is no longer a contraction at all. So the contraction modulus *is* governed by the
-likelihood-ratio mismatch, exactly as the system's own research direction proposed — now backed
-by actual numerical evidence, not just asserted. The full loop is **discover → predict →
-evaluate → investigate → experiment**.
+At stationary weighting the modulus is exactly gamma. In this representative restricted interpolation it rises with chi-square; that is not a general law. As the merged #75 counterexample shows, the same d, mu, gamma and chi-square can have opposite contraction status. The old scalar identification claim is withdrawn. A successor question must retain actual operator/projection and density geometry and establish additional assumptions independently; this archived sweep is not that experiment.
 
 ```bash
 PYTHONPATH=graph/src decomposer/.venv/bin/python -m graphstore.experiment_c2
