@@ -37,5 +37,70 @@
       "next_step": "A numpy experiment on quadratics f_t(x) = 0.5*(x - c_t)' H (x - c_t) with H of condition number kappa in {1, 10, 100}: three regimes - fixed c_t (offline pole), drifting c_t with controlled path length P_T, and adversarially alternating c_t. Run (a) OGD with eta_t = 1/(mu*t), (b) constant-step OGD with eta = 1/L, and (c) a simple curvature-adaptive candidate (e.g., a doubling-trick hedge over a geometric grid of step sizes, or coin-betting), logging both cumulative regret and last-iterate error. Verify the predicted log T / T versus geometric versus contraction-plus-P_T rates, then measure whether the adaptive candidate's last-iterate rate on the fixed-loss regime degrades with kappa faster than the informed constant-step baseline - that degradation curve is direct evidence for or against a price-of-robustness lower bound. This is the same scale as the C4 Gaussian-mixture-EM experiments: small, deterministic, and it turns the open question's quantitative form into a measurable exponent.",
       "scope_verdict": "narrow"
     }
-  ]
+  ],
+  "current_scope": {
+    "schema": "openreasons-current-direction-scope-v1",
+    "historical_origin": {
+      "revision": "857b22a8ffe45fd1295c1d12b28b76ca9e348a44",
+      "path": "graph/evaluations/research_directions.json",
+      "git_blob": "73e06a2e4cb8096596d46a755256b907cdf41bd4",
+      "sha256": "483c2153bfad1723ef1d95daf198402550f045f5c11a04854c3537e6d64d4d39",
+      "canonical_object_sha256": "aea6fea161a48c53c217721309863c87c443e8a67d7c1a3b88fc48e732c4ea88"
+    },
+    "accepted_correction": {
+      "pr": 75,
+      "revision": "857b22a8ffe45fd1295c1d12b28b76ca9e348a44",
+      "scope": "The original restricted historical numbers and old proposed directions survive; numerical controls are not active scientific evidence or authorized experiments."
+    },
+    "source_pins": {
+      "graph/evaluations/conjecture_evaluations.json": {
+        "sha256": "03b3b3a1f3180f0567fa0cf32ae9d21908827c384cec84d0c3db91e4da929585",
+        "git_blob": "1b16f2ad2ef834694b5aa266779b9a7b37f8e35e"
+      },
+      "graph/src/graphstore/experiment_c2.py": {
+        "sha256": "73fe32b8ad28571f8cdf1ea037cfbcff2306e774cdbc30d8b61af634e1fe9668",
+        "git_blob": "e2022b19e8309db8f39a2148ff3233caea0ac5e4"
+      },
+      "graph/src/graphstore/experiment_c4.py": {
+        "sha256": "7341e375aff7ffec7e994999ddff6371f3e11350df9fca2f7023b2d2dc0450cb",
+        "git_blob": "2fbd4c1e6c717ada311152fc0cc67f08efe6ec17"
+      },
+      "graph/src/graphstore/experiment_c5.py": {
+        "sha256": "0ab27550f3947d0bac16d51e13200b436830d98ccb35dd02e5efcad449b4d3e9",
+        "git_blob": "2399712881022da7524d7df476dffb1ce2617746"
+      },
+      "graph/src/graphstore/experiment_c7.py": {
+        "sha256": "2e02688e44dcdbafc42f2dfcba72be55c01922bed57b4af2203a163a2585989d",
+        "git_blob": "ccc67943c0cdc7717f569b37d1a6d274abe54c85"
+      }
+    },
+    "directions": [
+      {
+        "id": "C2",
+        "state": "old_scalar_identification_refuted",
+        "reason": "Same d, mu, gamma and chi-square give opposite contraction status; five-chain sweep is restricted. Scalar mismatch alone does not identify the modulus or contraction status. Bounds with additional operator premises are not refuted.",
+        "successor_question": "Which operator/projection and density geometry assumptions identify or sharply bound the weighted Bellman contraction modulus beyond a scalar mismatch? Require operator information and independently justified assumptions before a discriminating test."
+      },
+      {
+        "id": "C4",
+        "state": "historical_control_not_scientific_progress",
+        "reason": "Gaussian-mixture EM finite-grid bound is a known-result reproduction, not an independent uniform-convergence theorem.",
+        "successor_question": "Identify a genuinely weaker operator-class stability/complexity condition with independent prior-art and perturbation comparison."
+      },
+      {
+        "id": "C5",
+        "state": "historical_control_not_scientific_progress",
+        "reason": "Deterministic recurrence and phase-grid controls do not identify general constrained active-face spectral necessity or sufficiency.",
+        "successor_question": "Under explicitly identified active-face/regularity conditions, obtain a necessary/sufficient local convergence criterion or a counterexample not implied by existing recurrence formulas."
+      },
+      {
+        "id": "C7",
+        "state": "historical_control_not_scientific_progress",
+        "reason": "Closed-form recurrences illustrate known rates; neither parameter-free algorithm nor robustness lower bound tested.",
+        "successor_question": "Determine an actual parameter-free algorithm/lower-bound tradeoff under explicitly specified adversarial and eventually fixed-loss regimes."
+      }
+    ],
+    "dispatch_status": "no_current_research_launch",
+    "boundary": "The historical next steps are retired as dispatch routes; successor questions are unresolved candidates only, not new validated work or approved runs."
+  }
 }

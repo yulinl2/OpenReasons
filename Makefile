@@ -5,7 +5,7 @@
 #   make query     interrogate the unified graph    make test  every epic's tests
 #   make demo      rebuild the interactive dashboard docs/index.html from live output
 # Usage:  make setup  &&  make pipeline  &&  make test
-.PHONY: setup run pipeline query demo report experiment test integration clean
+.PHONY: setup run pipeline query demo report experiment historical-controls test integration clean
 
 VENV := decomposer/.venv
 PY   := $(VENV)/bin/python
@@ -31,7 +31,10 @@ pipeline:                  ## the capstone: full graph pipeline over three liter
 query:                     ## interrogate the unified graph (path / ancestor / analogy / conjecture)
 	PYTHONPATH=$(GPP) $(PY) -m graphstore.dsl_cli
 
-experiment:                ## run every research-direction experiment (C2 MDP, C4 EM, C5 OGD, C7 regret)
+experiment:                ## view reviewed current research dispatch (no launch)
+	PYTHONPATH=$(GPP) $(PY) -m graphstore.discover
+
+historical-controls:       ## explicit historical numerical regression/reproduction, not research dispatch
 	PYTHONPATH=graph/src $(PY) -m graphstore.experiment_c2
 	PYTHONPATH=graph/src $(PY) -m graphstore.experiment_c4
 	PYTHONPATH=graph/src $(PY) -m graphstore.experiment_c5

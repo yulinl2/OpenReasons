@@ -229,14 +229,14 @@ def main(argv=None) -> int:
     print("OpenPriors — prediction ledger: candidate evidence and exact structural confirmation")
     print(f"  {s['n_conjectures']} analogical conjectures judged: "
           f"{s['plausible']} plausible, {s['uncertain']} uncertain, {s['implausible']} implausible")
-    print(f"  {s['refined_into_directions']} uncertain -> refined into research directions, "
+    print(f"  {s['refined_into_directions']} historical uncertain -> archived directions, "
           f"all {s['backed_by_experiment']} backed by a numerical experiment")
     print(f"  {s['confirmed_by_real_paper']} exact structural confirmations; "
           f"{s['with_confirmation_candidates']} conjectures with candidate papers\n")
     for e in led["entries"]:
         tail = ""
         if e["refined_into"]:
-            tail = f"  -> direction {e['refined_into']['id']} ({e['refined_into']['scope']}), {e['experiment']}"
+            tail = f"  -> historical direction {e['refined_into']['id']} ({e['refined_into']['scope']}), {e['experiment']}"
         if e["confirmed_by"]:
             tail = (f"  -> CONFIRMED by real paper '{e['confirmed_by']['paper']}'"
                     f" (structurally verified: {e['confirmed_by']['structurally_verified']})")
@@ -251,9 +251,9 @@ def main(argv=None) -> int:
         (s["implausible"] >= 1,
          "the judge must discriminate — at least one conjecture rejected as implausible"),
         (all(e["refined_into"] for e in led["entries"] if e["verdict"] == "uncertain"),
-         "every uncertain conjecture must be refined into a research direction"),
+         "every historical uncertain conjecture must retain its archived direction"),
         (all(e["experiment"] for e in led["entries"] if e["verdict"] == "uncertain"),
-         "every research direction must have a runnable numerical experiment"),
+         "every historical direction must retain its runnable numerical control (not dispatch)"),
         (all(e["confirmed_by"] is None or e["confirmed_by"]["structurally_verified"] is True
              for e in led["entries"]), "no unchecked paper may be promoted"),
         (entries["C6"]["verdict"] == "plausible" and

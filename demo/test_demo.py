@@ -27,6 +27,9 @@ def test_model_reflects_the_live_pipeline():
     pc2 = {f for f, role in m["roles"].items() if role.endswith("::PC::2")}
     assert {"WEIGHTED_EXCHANGEABLE", "CONTRACTION", "UNIFORM_CONVERGENCE",
             "BOUNDED_MARTINGALE", "NO_REGRET"} <= pc2
+    assert m["directions"] == [] and m["counts"]["directions"] == 0
+    assert len(m["historical_directions"]) == m["counts"]["historical_directions"] == 4
+    assert all(x["state"] == "unresolved_candidate_not_dispatch" for x in m["successor_candidates"])
     # the judged conjectures carry a discriminating mix of verdicts
     verdicts = {c["verdict"] for c in m["conjectures"]}
     assert {"plausible", "implausible"} <= verdicts
@@ -42,8 +45,12 @@ def test_template_has_exactly_one_placeholder():
 
 def test_built_dashboard_is_self_contained_and_populated():
     from build_demo import build
+    committed = (HERE.parent / "docs" / "index.html").read_text(encoding="utf-8")
     out = build()
     html = out.read_text(encoding="utf-8")
+    assert committed == html, "committed dashboard stale before regeneration"
+    assert "No reviewed active research directions" in html
+    assert "Original historical proposal (not active)" in html
     assert "__DATA__" not in html                       # placeholder was replaced
     assert "const DATA =" in html
     # the injected data parses back to the live model's counts
