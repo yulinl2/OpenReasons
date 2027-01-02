@@ -1,5 +1,7 @@
 # CLAUDE.md — session bootstrap for OpenReasons
 
+**Glean discovery.** At session or subagent start, follow [MetaSci's canonical Glean session entry](https://github.com/yulinl2/MetaSci/blob/main/AGENTS.md). Before selecting scientific work or relying on a corrected-source-dependent claim, use the guarded current entry with actual authorized prerequisites. This repository's scope still comes from the assigned task and its `README.md`; a Glean decomposition or source-priority lookup is not a structure map, a novelty or analogy judgement, or execution authority. Missing prerequisites stay open.
+
 **Current session entry:** start with the assigned task and the current scope in [README.md](README.md), then the repository's own rules below. The October cross-repository seat bootstrap is historical; do not fetch, claim a seat from, or rewrite its old session seed.
 
 This repository had no bootstrap file of its own until this minimal one was added 2026-09-28 (MetaSci issue #30),
